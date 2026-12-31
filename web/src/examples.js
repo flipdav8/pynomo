@@ -5,6 +5,12 @@ const thumbs = import.meta.glob('./thumbs/*.png', { query: '?inline', import: 'd
 const LIST = [
   ['ex_BMI', 'Body mass index', 'Weight and height in two units each'],
   ['ex_bayes_circular', 'Bayes theorem on a circle', 'Posttest probability from sensitivity and specificity'],
+  ['ex_times_table', 'Times table parabola', 'A poster for pegs and string, with a prime sieve'],
+  ['ex_bike_gears', 'Gear wheel', 'Bicycle gears, cadence and speed on one wheel'],
+  ['ex_tree_height', 'How tall is that tree?', 'Two shadows and a line to the sun'],
+  ['ex_boiled_egg', 'The perfect egg', 'Boiling time by size and yolk'],
+  ['ex_wind_chill', 'Wind chill', 'Two thermometers and the wind'],
+  ['ex_twin_paradox', 'The twin paradox', 'How little you age in a fast rocket'],
   ['ex_blood_alcohol', 'The Drunk-o-gram', 'Blood alcohol in a beer goblet'],
   ['ex_one_rep_max', 'One rep max', 'Your heaviest lift, on a barbell'],
   ['ex_transposition', 'The Transposer', 'Written and sounding notes on piano keys'],

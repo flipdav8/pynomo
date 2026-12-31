@@ -15,6 +15,11 @@ const KNOWN = {
   ex_axes_7_1: { lines: [2, 4] },
   // pynomo draws the line of a "manual line" scale up to one step past its end.
   ex_transposition: { lines: [3, 3] },
+  ex_times_table: { lines: [5, 5] },
+  ex_wind_chill: { lines: [2, 2] },
+  ex_twin_paradox: { lines: [2, 2] },
+  // A title (not visible) of a level scale, placed as for ex_bayes_circular.
+  ex_boiled_egg: { texts: [1, 1] },
   // The title of LR- (not visible) belongs at the highest point of a level scale, which rounding decides.
   ex_bayes_circular: { lines: [16, 16], texts: [1, 1] },
   // Index line of a scale moved by align_x_offset: pynomo moves the line the wrong way.

@@ -24,7 +24,7 @@ app on GitHub Pages. For that, set Settings > Pages > Source to "GitHub Actions"
 - **Read values**: drag an index line over the nomogram, or type values, and the rest follows.
 - **Export** to PDF, SVG, EPS and PNG, at true size or on a chosen paper.
 - **Share** a nomogram as a link that holds the whole script.
-- Undo, autosave, LaTeX labels, 41 worked examples, light and dark theme, phones.
+- Undo, autosave, LaTeX labels, 47 worked examples, light and dark theme, phones.
 
 ## How it is built
 
@@ -41,7 +41,7 @@ modules are `math`, `numpy` (common functions), `scipy.constants`, `pyx` (colour
 
 ## Checked against the original
 
-`test/fixtures` holds what the Python version draws for all 41 examples and 5 extra scripts, recorded with
+`test/fixtures` holds what the Python version draws for all 47 examples and 5 extra scripts, recorded with
 `tools/dump_reference.py`. The tests compare lines, labels and positions within 0.05 cm.
 
 The web version differs on purpose in these places:
