@@ -1,0 +1,5 @@
+node_modules/
+dist/
+
+# the root .gitignore skips folders named test
+!test/

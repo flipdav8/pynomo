@@ -1,0 +1,32 @@
+import { describe, expect, it } from 'vitest';
+import { build, compare, fixtureNames, readFixture } from './parity.js';
+
+// Differences that are intended or that come from rounding in the original.
+// Numbers are [missing, extra] for lines, circles and texts.
+const KNOWN = {
+  // Equally good labels: pynomo's choice between them hangs on the last digit of a float.
+  LC_filter: { texts: [4, 4] },
+  extra_type3: { texts: [4, 4] },
+  // As above, plus the title of the contours, which Python 3 loses for an odd number of contours.
+  ex_rfset: { texts: [4, 4] },
+  // pynomo sends one index line far off the paper; here it meets the scales.
+  ex_amortized_loan: { lines: [3, 3], circles: [8, 8], texts: [2, 2] },
+  // Lines with an arrow stop at the arrow head, as PyX draws them; the reference lists the full line.
+  ex_axes_7_1: { lines: [2, 4] },
+  // A path that ends in "closepath" is one edge longer than the reference lists.
+  extra_layout: { lines: [1, 1] },
+  // Index line of a scale moved by align_x_offset: pynomo moves the line the wrong way.
+  extra_angles: { lines: [1, 1], circles: [0, 2] },
+};
+
+describe('drawings match the original Python', () => {
+  it.each(fixtureNames)('%s', (name) => {
+    const r = compare(readFixture(name), build(name).canvas.ops, 0.05);
+    for (const kind of ['lines', 'circles', 'texts']) {
+      const [missing, extra] = KNOWN[name]?.[kind] ?? [0, 0];
+      const list = (l) => l.slice(0, 5).map((q) => `${q.s ?? q.kind} ${q.v.map((x) => x.toFixed(2))}`);
+      expect(r[kind].missing.length, `${kind} missing: ${list(r[kind].missing).join('; ')}`).toBeLessThanOrEqual(missing);
+      expect(r[kind].extra.length, `${kind} extra: ${list(r[kind].extra).join('; ')}`).toBeLessThanOrEqual(extra);
+    }
+  });
+});
