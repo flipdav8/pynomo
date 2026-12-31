@@ -1,9 +1,11 @@
 // Part of the pynomo web app. Licensed under the GNU GPL v3 or later.
 // Runs a complete pynomo script and collects the nomograms it makes.
-import { newScope, run, resetBudget, sorted, iterate, truthy, isPlain, typeName, compareValues, PyError } from './interpreter.js';
+import { newScope, run, onSave, resetBudget, sorted, iterate, truthy, isPlain, typeName, compareValues, PyError } from './interpreter.js';
 import { NDArray, Opaque, pyRound, pynomoModules } from './modules.js';
 import { pyStr, pyRepr } from '../engine/format.js';
 import { GridBox } from '../engine/gridbox.js';
+import { Axis } from '../engine/axis.js';
+import { CircScale, CircBlock1 } from '../engine/circ.js';
 
 /** Python values as the engine expects them: dictionaries become objects, arrays become lists. */
 export function toEngine(v, key) {
@@ -66,17 +68,34 @@ pynomoModules.nomo_wrapper.Nomo_Block_Type_5 = kwFn(([a], kw) => {
   self.props.set_block = kwFn(() => null);
   return self;
 });
-export const circDocs = [];
-pynomoModules.circ_scale.Circ_Block_Type_1 = kwFn((a, kw) => new Opaque({ kind: 'circ', args: a, kw }));
-pynomoModules.circ_scale.Circ_Scale = kwFn(([p]) => { circDocs.push(p); return new Opaque({}); });
+let drawings = []; // plain PyX drawings that a script saves itself
+const circ = pynomoModules.circ_scale;
+circ.Circ_Scale = kwFn(([canvas, appear], kw) => { const c = new CircScale(canvas ?? kw.canvas, toEngine(appear ?? kw.circ_appear ?? {})); return new Opaque({ draw: () => { c.draw(); return null; } }); });
+circ.Circ_Block_Type_1 = kwFn(() => {
+  const b = new CircBlock1();
+  const turn = (name) => kwFn(([c, angle], kw) => { b[name](c ?? kw.ccanvas, angle ?? kw.rot_angle ?? 0); return null; });
+  return new Opaque({ set_block: kwFn(([p], kw) => { b.setBlock(toEngine(p ?? kw.block_params)); return null; }), draw: turn('draw'), draw_slide: turn('drawSlide'), draw_background: turn('drawBackground') });
+});
+/** Draws one axis on a canvas, as scripts written for the lower level of pynomo do. */
+pynomoModules.nomo_axis.Nomo_Axis = kwFn((a, kw) => {
+  const names = ['func_f', 'func_g', 'start', 'stop', 'turn', 'title', 'canvas', 'type', 'text_style', 'title_x_shift', 'title_y_shift', 'tick_levels', 'tick_text_levels', 'text_color', 'axis_color', 'manual_axis_data', 'axis_appear', 'side', 'base_start', 'base_stop'];
+  const p = { ...Object.fromEntries(a.map((v, i) => [names[i], v])), ...kw };
+  new Axis({
+    f: p.func_f, g: p.func_g, start: p.start, stop: p.stop, turn: p.turn, title: p.title, canvas: p.canvas, type: p.type ?? 'linear', side: p.side ?? 'left',
+    titleXShift: p.title_x_shift ?? 0, titleYShift: p.title_y_shift ?? 0.25, tickLevels: p.tick_levels ?? 4, textLevels: p.tick_text_levels ?? 3, manual: toEngine(p.manual_axis_data ?? {}, 'manual_axis_data'),
+    appear: { ...(p.text_color ? { text_color: p.text_color } : {}), ...(p.axis_color ? { axis_color: p.axis_color } : {}), ...toEngine(p.axis_appear ?? {}) }, base0: p.base_start, base1: p.base_stop,
+  });
+  return new Opaque({});
+});
+onSave((canvas, name) => drawings.push({ canvas, name: String(name ?? 'drawing').replace(/\.\w+$/, '') }));
 
 /** Runs a script. Returns the parameter dictionaries of every nomogram, raw and converted, and what it printed. */
 export function runScript(src) {
   resetBudget();
   made = [];
   output.length = 0;
-  circDocs.length = 0;
+  drawings = [];
   const scope = run(src, newScope(BUILTINS));
-  return { params: made.map((m) => toEngine(m)), raw: made, scope, output: [...output], circ: circDocs.map((d) => toEngine(d)) };
+  return { params: made.map((m) => toEngine(m)), raw: made, scope, output: [...output], drawings };
 }
 export { isPlain };

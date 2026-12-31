@@ -172,6 +172,9 @@ const HOST_METHODS = new Map([
   [Canvas, ['stroke', 'fill', 'draw', 'text', 'insert']],
   [Path, ['append', 'transformed']],
 ]);
+const SAVE = new Set(['writePDFfile', 'writeEPSfile', 'writeSVGfile', 'writePSfile', 'writetofile']);
+let saved = () => {};
+export const onSave = (f) => { saved = f; };
 
 function getAttr(v, name, line) {
   const table = Array.isArray(v) ? METHODS.list : v instanceof Map ? METHODS.dict : typeof v === 'string' ? METHODS.str : null;
@@ -186,6 +189,7 @@ function getAttr(v, name, line) {
   } else if (v instanceof Opaque) {
     return v.attr(name, line);
   } else if (v && (typeof v === 'object' || typeof v === 'function')) {
+    if (v instanceof Canvas && SAVE.has(name)) return (file) => { saved(v, file); return null; };
     for (const [cls, names] of HOST_METHODS) if (v instanceof cls && names.includes(name)) return (...a) => v[name](...a) ?? null;
     if (!name.startsWith('$') && name !== 'callKw' && Object.prototype.propertyIsEnumerable.call(v, name)) return v[name];
   }

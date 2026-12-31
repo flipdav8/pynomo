@@ -492,7 +492,11 @@ class Parser {
 export const parse = (src, line = 1) => new Parser(src, line).file();
 export function parseExpression(src, line = 1) {
   const p = new Parser(`(${src}\n)`, line);
-  const e = p.tuple();
+  let e;
+  try { e = p.tuple(); } catch (err) {
+    if (p.p >= p.t.length - 3 && p.t[p.p]?.value === ')') throw new PyError('The expression is not finished.', line, 'SyntaxError');
+    throw err;
+  }
   if (p.cur.type !== 'newline' && p.cur.type !== 'eof') p.fail(`Unexpected "${p.src.slice(p.cur.start, p.cur.end)}" after the expression.`);
   return e;
 }

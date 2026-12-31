@@ -9,7 +9,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "thumbs": "node tools/make_thumbs.mjs"
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.10.6",
@@ -25,6 +26,8 @@
     "@codemirror/search": "^6.7.3",
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.44.5",
+    "@fontsource-variable/instrument-sans": "^6.0.1",
+    "@lezer/highlight": "^1.2.5",
     "mathjax-full": "^3.2.1",
     "preact": "^11.3.0"
   }

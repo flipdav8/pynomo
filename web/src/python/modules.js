@@ -161,7 +161,7 @@ Object.defineProperty(pyx.unit.set, '$kwargs', { value: ['uscale', 'vscale', 'ws
 
 const scipy = { ...numpy, constants, special: { gamma: ufunc(gamma), erf: ufunc(erf), erfc: ufunc((x) => 1 - erf(x)) } };
 const time = { time: () => Date.now() / 1000, sleep: () => null, strftime: () => '' };
-const pynomo = { nomographer: {}, nomo_wrapper: {}, circ_scale: {} };
+const pynomo = { nomographer: {}, nomo_wrapper: {}, circ_scale: {}, nomo_axis: {} };
 const MODULES = {
   numpy, math, scipy, 'scipy.constants': constants, 'scipy.special': scipy.special, sys, time, pyx, pynomo,
   'numpy.random': {}, os: { path: { join: (...a) => a.join('/'), dirname: () => '.', abspath: (p) => p, basename: (p) => p.split('/').at(-1), exists: () => false }, getcwd: () => '.' },
