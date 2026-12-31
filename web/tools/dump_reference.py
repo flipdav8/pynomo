@@ -112,7 +112,7 @@ def subpaths(p):
         elif n == "arc":
             circle = (it.x_pt / CM, it.y_pt / CM, it.r_pt / CM)
         elif n == "closepath":
-            pass
+            cur.append(cur[0])
         else:
             raise ValueError(n)
     if circle:

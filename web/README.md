@@ -24,7 +24,7 @@ app on GitHub Pages. For that, set Settings > Pages > Source to "GitHub Actions"
 - **Read values**: drag an index line over the nomogram, or type values, and the rest follows.
 - **Export** to PDF, SVG, EPS and PNG, at true size or on a chosen paper.
 - **Share** a nomogram as a link that holds the whole script.
-- Undo, autosave, LaTeX labels, 35 worked examples, light and dark theme, phones.
+- Undo, autosave, LaTeX labels, 53 worked examples, light and dark theme, phones.
 
 ## How it is built
 
@@ -41,7 +41,7 @@ modules are `math`, `numpy` (common functions), `scipy.constants`, `pyx` (colour
 
 ## Checked against the original
 
-`test/fixtures` holds what the Python version draws for all 35 examples and 5 extra scripts, recorded with
+`test/fixtures` holds what the Python version draws for all 53 examples and 5 extra scripts, recorded with
 `tools/dump_reference.py`. The tests compare lines, labels and positions within 0.05 cm.
 
 The web version differs on purpose in these places:
@@ -51,6 +51,8 @@ The web version differs on purpose in these places:
 - An index line in the loan example ends on its scales. In Python it runs off the paper.
 - Offset index lines point the right way when blocks are at an angle.
 - Where two label positions are equally good, the choice can differ. In Python, rounding errors decide it.
+- When one curve serves several scales, a solved value is never one that is already set, and two equal
+  values give the line that touches the curve. Python takes the first crossing.
 - Labels support what MathJax supports. LaTeX packages and `text.preamble` are ignored.
 
 Licence: GPL version 3 or later, like PyNomo.

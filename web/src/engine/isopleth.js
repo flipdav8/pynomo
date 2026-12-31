@@ -78,6 +78,16 @@ function withoutOffset(atom, p, sign) {
   return { x: applyX(m, X, Y), y: applyY(m, X, Y) };
 }
 
+/** Unit vector along a scale at u, or null. */
+function direction(atom, u) {
+  if (typeof u !== 'number' || atom instanceof GridAtom) return null;
+  const pts = atom.samples(), h = Math.abs(pts.at(-1).u - pts[0].u) * 1e-6;
+  const [lo, hi] = [pts[0].u, pts.at(-1).u].sort((a, b) => a - b), a = Math.max(lo, u - h), b = Math.min(hi, u + h);
+  const x = atom.giveX(b) - atom.giveX(a), y = atom.giveY(b) - atom.giveY(a), n = Math.hypot(x, y);
+  return n > 0 ? { x: x / n, y: y / n } : null;
+}
+const parallel = (a, b, tolerance = 1e-4) => !!a && !!b && Math.abs(a.x * b.y - a.y * b.x) < tolerance;
+
 class Part {
   constructor(block, atoms, slots) {
     this.block = block;
@@ -111,9 +121,15 @@ class Part {
     line.done = true;
     if (!open.length) return true;
     const i = open[0];
-    const [p, q] = line.pts.filter(Boolean);
     if (this.atoms[i] instanceof GridAtom) return true;
-    const hits = crossings(this.atoms[i], p, q);
+    const known = line.pts.flatMap((p, k) => (p ? [{ p, dir: direction(this.atoms[k], p.u) }] : []));
+    const [{ p, dir }, { p: q, dir: dirQ }] = known;
+    // the same point twice on one curve: the index line touches the curve there
+    const touches = Math.hypot(p.x - q.x, p.y - q.y) < 1e-6 && parallel(dir, dirQ);
+    const near = touches ? 1e-2 : 1e-6;
+    // on a curve that serves several scales, a value that is already set is not the answer
+    const hits = crossings(this.atoms[i], p, touches ? { x: p.x + dir.x, y: p.y + dir.y } : q)
+      .filter((h) => !known.some((k) => Math.hypot(k.p.x - h.x, k.p.y - h.y) < near && parallel(k.dir, direction(this.atoms[i], h.u), touches ? 0.05 : 1e-4)));
     line.pts[i] = hits[0] ?? null;
     line.extra = hits.slice(1);
     line.failed = !hits.length;
