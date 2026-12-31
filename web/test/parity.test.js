@@ -18,6 +18,8 @@ const KNOWN = {
   ex_times_table: { lines: [5, 5] },
   ex_wind_chill: { lines: [2, 2] },
   ex_twin_paradox: { lines: [2, 2] },
+  ex_ohms_law: { lines: [1, 1] },
+  ex_stopping_distance: { lines: [2, 2] },
   // A title (not visible) of a level scale, placed as for ex_bayes_circular.
   ex_boiled_egg: { texts: [1, 1] },
   // The title of LR- (not visible) belongs at the highest point of a level scale, which rounding decides.
