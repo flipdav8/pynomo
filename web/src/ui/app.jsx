@@ -12,7 +12,7 @@ import { Form, Menu } from './form.jsx';
 import { Code } from './code.jsx';
 import { Read } from './read.jsx';
 import { Gallery, BlockPicker, Dialog } from './gallery.jsx';
-import { exportAs, save, shareLink, readLink, canShare, store, missingLetters } from './io.js';
+import { exportAs, save, shareLink, readLink, canShare, embedded, store, missingLetters } from './io.js';
 
 const START = EXAMPLES.find((e) => e.id === 'ex_BMI').code;
 const AXIS_KEY = (block, axis) => (block.type === 'type_8' ? ['f_params'] : /^f\[\d+\]$/.test(axis) ? ['f_params', Number(axis.slice(2, -1))] : /^f\d$/.test(axis) ? [`${axis}_params`] : null);
@@ -49,7 +49,7 @@ function ExportDialog({ result, name, onClose, say }) {
       <div class="formats">
         <button type="button" class="main" disabled={!!busy} onClick={() => go('pdf')}><b>PDF</b><span>for printing</span></button>
         <button type="button" disabled={!!busy} onClick={() => go('svg')}><b>SVG</b><span>for the web and drawing programs</span></button>
-        <button type="button" disabled={!!busy} onClick={() => go('eps')}><b>EPS</b><span>for LaTeX and older programs</span></button>
+        {!embedded && <button type="button" disabled={!!busy} onClick={() => go('eps')}><b>EPS</b><span>for LaTeX and older programs</span></button>}
         <button type="button" disabled={!!busy} onClick={() => go('png')}><b>PNG</b><span>as a picture</span></button>
       </div>
       <div class="field"><label for="ex-dpi">PNG detail</label><div><select id="ex-dpi" value={String(opts.dpi)} onChange={(e) => change({ dpi: Number(e.currentTarget.value) })}>{[96, 150, 300, 600].map((d) => <option value={d}>{d} dpi</option>)}</select></div></div>

@@ -3,7 +3,7 @@ import { toSvg } from '../render/svg.js';
 import { toPdf, toEps, missingLetters } from '../render/print.js';
 import { pageFor } from '../render/scene.js';
 
-const embedded = typeof window !== 'undefined' && typeof window.claude?.use === 'function';
+export const embedded = typeof window !== 'undefined' && typeof window.claude?.use === 'function';
 /** Inside claude.ai a page may only save files through its host. */
 const host = embedded ? window.claude.use('downloads').catch(() => null) : null;
 
@@ -12,7 +12,12 @@ export async function save(name, data, type) {
   if (embedded) {
     const d = await Promise.race([host, new Promise((r) => { setTimeout(() => r(null), 8000); })]);
     if (!d) throw new Error('Saving files is not available in this view.');
-    await d.save({ filename: name, data: blob });
+    try {
+      // the host does not take .py files; the app opens .txt scripts just as well
+      await d.save({ filename: name.replace(/\.py$/, '.txt'), data: blob });
+    } catch (e) {
+      if (e?.code !== 'declined') throw e;
+    }
     return;
   }
   const a = document.createElement('a');
