@@ -15,6 +15,8 @@ const KNOWN = {
   ex_axes_7_1: { lines: [2, 4] },
   // A path that ends in "closepath" is one edge longer than the reference lists.
   extra_layout: { lines: [1, 1] },
+  // The title of LR- (not visible) belongs at the highest point of a level scale, which rounding decides.
+  ex_bayes_circular: { lines: [16, 16], texts: [1, 1] },
   // Index line of a scale moved by align_x_offset: pynomo moves the line the wrong way.
   extra_angles: { lines: [1, 1], circles: [0, 2] },
 };

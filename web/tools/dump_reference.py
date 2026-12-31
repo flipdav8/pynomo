@@ -41,7 +41,7 @@ def color_of(a):
     if isinstance(a, pyx.color.rgb):
         return ["rgb"] + [r(a.r), r(a.g), r(a.b)]
     if isinstance(a, pyx.color.gray):
-        return ["gray", r(a.gray)]
+        return ["gray", r(a.g)]
     return None
 
 

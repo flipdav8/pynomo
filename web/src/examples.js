@@ -4,6 +4,7 @@ const thumbs = import.meta.glob('./thumbs/*.png', { query: '?inline', import: 'd
 
 const LIST = [
   ['ex_BMI', 'Body mass index', 'Weight and height in two units each'],
+  ['ex_bayes_circular', 'Bayes theorem on a circle', 'Posttest probability from sensitivity and specificity'],
   ['ex_photo_exposure', 'Photo exposure', 'Sun, sky, scene and camera in six joined blocks'],
   ['ex_star_navi', 'Star navigation', 'Altitude from latitude and hour angle on a grid'],
   ['LC_filter', 'LC filter and coil', 'Resonance and the winding of an air coil'],
