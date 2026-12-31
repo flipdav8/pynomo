@@ -4,8 +4,8 @@
     Circular nomogram of Bayes' theorem: posttest probability of a disease from
     the pretest probability and the sensitivity and specificity of a test.
 
-    After the "Posttest Probability Predictor" of J. Marasco, R. Doerfler and
-    L. Roschier, "Doc, What Are My Chances?", The UMAP Journal 32 (2011).
+    After the circular nomograms of J. Marasco, L. Roschier and R. Doerfler in
+    "Doc, What Are My Chances?", The UMAP Journal.
 
     How to read it:
         1. A line from the sensitivity to the specificity of the same colour
