@@ -44,6 +44,22 @@ describe('reading values', () => {
     const s = slots(b).find((q) => q.block === 0 && q.slot === 1);
     expect(Number(readable(s.atom, r.row[0][1].u))).toBeCloseTo(25, 1);
   });
+  // [example, block, formula of the middle scale, pairs of the outer scales]
+  it.each([
+    ['ex_one_rep_max', 0, (w, r) => w * (1 + r / 30), [[40, 2], [100, 5], [60, 12], [300, 15]]],
+    ['ex_transposition', 0, (n, i) => n + i, [[48, -14], [60, -9], [66, 0], [72, 12]]],
+    ['ex_blood_alcohol', 0, (d, w) => (1.4 * d) / (0.68 * w), [[1, 150], [4, 80], [7.5, 62], [15, 45]]],
+    ['ex_blood_alcohol', 1, (d, w) => (1.4 * d) / (0.55 * w), [[1, 150], [2, 60], [7.5, 62], [15, 40]]],
+    ['ex_pizza', 0, (p, d) => (400 * p) / (Math.PI * d * d), [[4, 55], [12, 30], [50, 18], [20, 45]]],
+    ['ex_love_heart', 0, (a, b) => (a * b) / (a + b), [[0.5, 9], [3, 6], [10, 10], [1, 1]]],
+    ['ex_fish_weight', 0, (l, g) => (l * g * g) / 800, [[20, 12], [50, 30], [12, 7], [35, 18]]],
+  ])('%s block %i follows its formula', (name, block, f, pairs) => {
+    const b = compile(readExample(name)).nomo.blocks;
+    for (const [p, q] of pairs) {
+      const r = solveReading(b, [{ block, slot: 0, value: p }, { block, slot: 2, value: q }]);
+      expect(r.row[block][1].u / f(p, q), `${p}, ${q}`).toBeCloseTo(1, 3);
+    }
+  });
   it.each(fixtureNames.filter((n) => !/axes/.test(n)))('%s gives a whole line that can be kept', (name) => {
     const c = compile(readExample(name)), b = c.nomo.blocks, r = solveReading(b, initialKnowns(b));
     expect(r.iso.complete(0)).toBe(true);
